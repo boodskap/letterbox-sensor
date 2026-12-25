@@ -39,6 +39,6 @@ assembly "Cutaway in a letterbox" {
   joint door_magnet_on = fixed(door_magnet_at, door_magnet.foot)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
-  frame radio_at = place(origin: [-125.8 mm, 44 mm, 68.8 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame radio_at = place(origin: [-125.8 mm, 46 mm, 67.2 mm], z: [1, 0, 0], x: [0, -1, 0])
   joint radio_in = fixed(radio_at, radio.foot)
 }

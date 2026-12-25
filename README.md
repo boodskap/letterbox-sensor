@@ -52,7 +52,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,310** for one sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,330** for one hand-wired sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -63,6 +63,7 @@ About **₹2,310** for one sensor, before delivery. Prices were on Indian shops'
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | 2 × resistor 1 kΩ | 4 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| To fix the case with screws: 2 pan head 4 mm and 2 countersunk 3.5 mm (in a metal box M4 and M3, with nuts) | 20 (est.) |
 | About 80 g of filament | 90 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, epoxy | 100 (est.) |
 
@@ -82,9 +83,9 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Print the antenna pod in ASA if 
 | `antenna_pod.stl` | 1, only for a metal box |
 | `contact_riser_5mm.stl` | 2 for each contact on a steel box, or where the magnet lies deeper than its contact |
 
-> The case, the pack's shell and its cover were made stronger at the latch on 25 December 2026, and the shell got the screw holes that it lacked. If you printed older files, print the shell and the cover again. They fit an older case, but the new case holds better.
+> The case, the pack's shell and its cover changed on 25 December 2026, 23:00 India time. If you have older files, do not print them. Print one battery pack first and try its latch.
 
-In a simulation of PETG parts at 40 °C, the latch, the tabs and the cover held a 20 N pull (about 2 kg) with a safety factor of 2.4 to 3. That is an estimate of the shared battery pack, not a test of a printed one, and a box in the sun can get hotter.
+In a simulation of PETG parts at 40 °C, the case held a 20 N pull (about 2 kg) at its lid with a safety factor of 8 when all four screws are in. The latch, its slot, the tabs and the pack's cover held the same pull with factors of 2.3 to 2.9. These are estimates, not tests of printed parts, and a box in the sun can get hotter.
 
 [`letterbox_sensor_plate_petg.3mf`](hardware/letterbox_sensor_plate_petg.3mf) holds all of them except the pod, with two risers. The pod is in [`antenna_pod_asa.3mf`](hardware/antenna_pod_asa.3mf). [`letterbox_sensor.step`](hardware/letterbox_sensor.step) is for changing them in a CAD program.
 
@@ -104,6 +105,36 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 Each contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter: it should beep with the magnet beside it, and be silent without.
 
 For a box with one lid, leave the DOOR contact out and D6 free. The sensor finds out by itself whether there is one.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It also adds protection against a battery plugged in the wrong way round, and two capacitors at the radio's supply.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Order it** with [`letterbox_sensor_gerbers.zip`](hardware/pcb/fabrication/letterbox_sensor_gerbers.zip): 2 layers, 1.6 mm thick, lead-free finish, 64 × 28.5 mm. The [parts list](hardware/pcb/fabrication/letterbox_sensor_parts_list.csv) and the [placement file](hardware/pcb/fabrication/letterbox_sensor_placement.csv) are for a maker who also fits the small parts. Fill in the shop's part numbers yourself, because we have not checked any. The [schematic](hardware/pcb/fabrication/letterbox_sensor_schematic.pdf) shows the circuit, and the folder [`hardware/pcb`](hardware/pcb) opens in KiCad 9.
+
+| Plug on the board | For |
+|---|---|
+| BATTERY (JST PH, 2 pins) | Wires from the case's half of the spring contacts, + and − as marked |
+| FLAP (JST XH, 2 pins) | Flap contact, either way round |
+| DOOR (JST XH, 2 pins) | Door contact, either way round. Leave it empty for a box with one lid |
+
+FLAP and DOOR have the same plug, so mark the cables.
+
+1. Solder the small parts, or let the board's maker do it, and then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, pointing straight down. Put the XIAO on with these wires through the two inner holes, + to +. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two 1 × 7 pin rows for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB only at first, without the battery, and load the program. Then unplug USB, check the battery plug's + and − with a meter, and plug it in.
+6. In the case, put the two wall screws at the ends of the bay in first. Then fix the board on its three posts with **M2 × 5 mm** screws. Longer ones can come through the floor. Cut the soldered pins under the board to 2 mm or less.
+
+Measure your radio kit before you order. The height of the radio board's sockets (8.5 mm assumed), the thickness of both boards (1.2 mm) and the length of the pins are our estimates. In the 3D model the board fits the case with these sizes. The pictures of the radio boards are simplified.
 
 ## Loading the firmware
 
@@ -127,7 +158,7 @@ First load the firmware and try everything on the table.
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring the cables of the door contacts in through the holes FLAP and DOOR, with a cable tie round each on the inside so that it cannot be pulled out.
-3. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. In a plastic or wooden box, keep the antenna in the case, flat along a side wall and away from the battery. Screw on the lid.
+3. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio between the posts. With the [circuit board](#circuit-board), plug the cables in instead. In a plastic or wooden box, keep the antenna in the case, flat along a side wall and away from the battery. Screw on the lid.
 4. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 5. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 6. Put the pack's two tabs into the slots, and press the other end down until it clicks.
@@ -136,7 +167,7 @@ First load the firmware and try everything on the table.
 
 ![Inside of the letterbox's front: one contact below the flap with its magnet on the flap, one beside the door](docs/images/behind_the_front.png)
 
-1. Stick the case to a side wall inside, with the cable holes **down**, clear of the slot, of falling letters and of the floor, where water collects. Use strong mounting tape, or two screws through the floor behind the pack (4.5 mm holes, 32 mm apart).
+1. Stick the case to a side wall inside, with the cable holes **down**, clear of the slot, of falling letters and of the floor, where water collects. Use strong mounting tape, or **all four** screws: two behind the pack (4.5 mm holes, 32 mm apart), and two countersunk ones at the ends of the electronics bay (4 mm holes, 71.6 mm apart). Put these two in before the electronics. With only the two behind the pack, a pull at the lid can crack the floor.
 2. **Flap:** stick the magnet on the inside of the flap, near its moving edge. Stick the wired half on the box beside it, about 5 mm away with the flap shut. The flap must still shut by itself, and letters must not catch on either half.
 3. **Door:** stick the magnet on the inside of the door near its free edge, and the wired half on the frame beside it.
 4. Lead the cables along the walls and tape them down, so that nobody pulls on them with the post. The cables are usually 30 cm long. Solder on more if you need it.
@@ -239,11 +270,11 @@ The sensor does not work while the pack is out, and forgets then whether there w
 
 ## To make this a product
 
-**Untested so far:** the print and its snap fit, the wiring, the radio range from a metal box, the antenna in its pod, the battery life, how near the magnets have to be on steel, and heat, rain and insects over the years.
+**Untested so far:** the print and its snap fit, the wiring, the circuit board, the radio range from a metal box, the antenna in its pod, the battery life, how near the magnets have to be on steel, and heat, rain and insects over the years.
 
 **What to improve**
 
-- One small circuit board with the radio module, the charger and the contacts' connectors, in a sealed case with cable glands.
+- One circuit board with its own certified radio module, in place of the two bought radio boards, with the charger on it, in a sealed case with cable glands.
 - An antenna made for outdoors, tuned in its pod under a metal plate.
 - A cell for high temperatures, or a non-rechargeable lithium battery made for outdoor meters, and a charger with a temperature sensor.
 - Waking on the contacts, in place of looking ten times a second.
@@ -269,6 +300,7 @@ In some countries the postal service has rules about letterboxes. Ask before you
 |---|---|
 | [`firmware/letterbox_sensor`](firmware/letterbox_sensor) | The program. `post_watch.h` tells post from emptying the box. `contact_watch.h` watches one contact and comes from the [door sensor](https://github.com/boodskap/door-sensor). `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad files, `fabrication` for the maker, and `board.py`, which the board was first made from |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`. The files `example_…`, `in_use`, `cutaway` and `…_picture.json` are only for the pictures |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
