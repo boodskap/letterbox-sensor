@@ -268,6 +268,12 @@ The sensor does not work while the pack is out, and forgets then whether there w
 - **Privacy.** The times can show when people are at home. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the letterbox sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 230 x 220 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** the print and its snap fit, the wiring, the circuit board, the radio range from a metal box, the antenna in its pod, the battery life, how near the magnets have to be on steel, and heat, rain and insects over the years.
@@ -304,6 +310,7 @@ In some countries the postal service has rules about letterboxes. Ask before you
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`. The files `example_…`, `in_use`, `cutaway` and `…_picture.json` are only for the pictures |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
