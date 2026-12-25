@@ -1,0 +1,113 @@
+{
+ "model": "main.model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "pack": "blue",
+  "cover": "blue",
+  "pod": "blue",
+  "*_contact": "cream",
+  "*_magnet": "dark"
+ },
+ "exploded": {
+  "rows": [
+   [
+    "lid",
+    "pack"
+   ],
+   [
+    "radio",
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "case",
+   [
+    "flap_contact",
+    "flap_magnet",
+    "door_contact",
+    "door_magnet"
+   ],
+   "riser",
+   "pod"
+  ],
+  "shift": {
+   "flap_*": [
+    5,
+    -75,
+    0
+   ],
+   "door_*": [
+    5,
+    -75,
+    0
+   ],
+   "riser": [
+    -14,
+    -75,
+    0
+   ],
+   "pod": [
+    -80,
+    -25,
+    0
+   ]
+  },
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "flap_contact": [
+    "Flap contact",
+    "MC-38, wired half"
+   ],
+   "flap_magnet": [
+    "Flap magnet",
+    "other half, on the flap"
+   ],
+   "door_contact": [
+    "Door contact",
+    "MC-38, wired half"
+   ],
+   "door_magnet": [
+    "Door magnet",
+    "other half, on the door"
+   ],
+   "riser": [
+    "Risers",
+    "printed, for a steel box"
+   ],
+   "pod": [
+    "Antenna pod",
+    "printed, for a metal box"
+   ]
+  }
+ }
+}

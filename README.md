@@ -42,6 +42,14 @@ flowchart LR
 
 The sensor sits inside because it is dry and dark there. That is also why it has no solar panel. The box has to keep rain off it.
 
+## How it fits together
+
+![Cutaway of a metal letterbox with the sensor on its side wall, contacts at the flap and the door, and the antenna pod underneath](docs/images/cutaway.png)
+
+![Exploded view of the letterbox sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. In the cutaway, the lid and the battery pack's shell are taken off. The cables, the antenna and the spring contacts are not drawn.
+
 ## Parts and cost
 
 About **₹2,310** for one sensor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
@@ -257,7 +265,7 @@ In some countries the postal service has rules about letterboxes. Ask before you
 |---|---|
 | [`firmware/letterbox_sensor`](firmware/letterbox_sensor) | The program. `post_watch.h` tells post from emptying the box. `contact_watch.h` watches one contact and comes from the [door sensor](https://github.com/boodskap/door-sensor). `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`. The files `example_…` and `in_use` are only for the picture |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source`. The files `example_…`, `in_use`, `cutaway` and `…_picture.json` are only for the pictures |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

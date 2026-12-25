@@ -1,0 +1,110 @@
+{
+ "model": "cutaway.model.json",
+ "out": "../../docs/images",
+ "hide": [
+  "lid",
+  "pack"
+ ],
+ "looks": {
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "pod": "blue",
+  "cover": "blue",
+  "box": "#cf6a5c",
+  "door": "#cf6a5c",
+  "flap": "#cf6a5c",
+  "*_contact": "cream",
+  "*_magnet": "dark"
+ },
+ "cutaway": {
+  "cut": [
+   "box",
+   "door",
+   "flap",
+   "wall"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 75,
+   "remove": "+"
+  },
+  "view": [
+   1,
+   0.15,
+   0.3
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     340,
+     22,
+     370
+    ],
+    "at": [
+     0,
+     142,
+     160
+    ],
+    "look": "brick"
+   },
+   {
+    "name": "post",
+    "box": [
+     170,
+     105,
+     1.5
+    ],
+    "at": [
+     -20,
+     62,
+     2.5
+    ],
+    "look": "frame"
+   }
+  ],
+  "labels": {
+   "flap_magnet": [
+    "Magnet on the flap",
+    "moves when post comes"
+   ],
+   "flap_contact": [
+    "Flap contact",
+    "notices the push",
+    "l"
+   ],
+   "door_contact": [
+    "Door contact, magnet",
+    "notice the emptying",
+    "l"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the news"
+   ],
+   "cell": [
+    "LiPo battery",
+    "snaps out to charge"
+   ],
+   "case": [
+    "Printed case",
+    "on a side wall inside",
+    "r"
+   ],
+   "pod": [
+    "Antenna pod",
+    "outside, for a metal box"
+   ],
+   "post": [
+    "Post",
+    "falls below the slot"
+   ],
+   "box": [
+    "Metal letterbox",
+    "blocks the radio",
+    "r"
+   ]
+  }
+ }
+}
