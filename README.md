@@ -6,7 +6,7 @@ A battery sensor for a letterbox that you can print and build yourself. It tells
 |---|---|
 | ![An open red letterbox with the sensor on its inner side wall, a magnet on the door and the antenna pod underneath](docs/images/in_the_letterbox.png) | ![The underside of the case with holes named ANT, DOOR and FLAP](docs/images/cable_holes.png) |
 
-The case is 83 × 75 × 24 mm and stays inside the letterbox.
+The case is 83 × 75 × 24 mm, plus 1.4 mm at the battery latch, and stays inside the letterbox.
 
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
@@ -81,6 +81,10 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Print the antenna pod in ASA if 
 | `pack_shell.stl`, `pack_cover.stl` | 1 each, and 1 more of each for a spare pack |
 | `antenna_pod.stl` | 1, only for a metal box |
 | `contact_riser_5mm.stl` | 2 for each contact on a steel box, or where the magnet lies deeper than its contact |
+
+> The case, the pack's shell and its cover were made stronger at the latch on 25 December 2026, and the shell got the screw holes that it lacked. If you printed older files, print the shell and the cover again. They fit an older case, but the new case holds better.
+
+In a simulation of PETG parts at 40 °C, the latch, the tabs and the cover held a 20 N pull (about 2 kg) with a safety factor of 2.4 to 3. That is an estimate of the shared battery pack, not a test of a printed one, and a box in the sun can get hotter.
 
 [`letterbox_sensor_plate_petg.3mf`](hardware/letterbox_sensor_plate_petg.3mf) holds all of them except the pod, with two risers. The pod is in [`antenna_pod_asa.3mf`](hardware/antenna_pod_asa.3mf). [`letterbox_sensor.step`](hardware/letterbox_sensor.step) is for changing them in a CAD program.
 
