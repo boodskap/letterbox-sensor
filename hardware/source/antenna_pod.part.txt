@@ -1,0 +1,36 @@
+partdown 3
+part "Antenna pod" {
+  material "ASA"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  // For a metal letterbox: it hangs under the box and holds the antenna in the open, because metal
+  // stops the radio. It prints as drawn, flange on the bed, and hangs the other way up.
+  // rough: the kit's antenna is not described by its sellers. Measure yours and set these two.
+  param antenna_w = 14 mm in 6..30 mm "Room for the antenna, width"
+  param antenna_l = 60 mm in 25..120 mm "Room for the antenna, length"
+  param depth = 9 mm in 5..15 mm "Room for the antenna, depth"
+  let wall = 2 mm
+  // Keeps the antenna's end clear of the metal
+  let clear = 12 mm
+  let tall = clear + antenna_l + wall
+
+  sketch flange_plan on xy { outline = rect(antenna_w + 34 mm, depth + 21 mm, corner: 6 mm) }
+  flange = extrude(flange_plan, 3 mm)
+  sketch tube_plan on xy { outline = rect(antenna_w + 2 * wall, depth + 2 * wall, corner: 4 mm) }
+  tube = extrude(tube_plan, tall)
+  // Thickens the joint, where a knock would break it
+  root = fillet(edges(flange.top, tube.sides), 3 mm)
+  tip = fillet(edges(tube.top, tube.sides), 1.5 mm)
+  sketch room_plan on flange.bottom { room = rect(antenna_w, depth, corner: 2 mm) }
+  room = cut(room_plan, depth: tall - wall)
+  // Lets out water, at the lowest point when it hangs
+  drain = hole(tube.top, at: [0, 0], d: 2.5 mm)
+  // Screws or rivets, if tape alone is not enough
+  screws = hole(flange.top, at: [[-antenna_w / 2 - 10.5 mm, 0], [antenna_w / 2 + 10.5 mm, 0]], d: 3.4 mm)
+  soft = chamfer(edges(flange.top, flange.sides), 0.8 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(flange.bottom, at: [0, 0])
+}

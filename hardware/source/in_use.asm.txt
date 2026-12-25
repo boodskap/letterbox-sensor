@@ -1,0 +1,39 @@
+partdown 3
+// For the picture only: the parts in an example metal letterbox
+assembly "In a letterbox" {
+  use box = part("example_box.part")
+  use door = part("example_door.part")
+  use flap = part("example_door.part", w: 206 mm, h: 42 mm)
+  use case = part("case.part")
+  use lid = part("lid.part")
+  use pack = part("pack.part")
+  use cover = part("cover.part")
+  use pod = part("antenna_pod.part")
+  use flap_contact = part("contact.part")
+  use flap_magnet = part("contact.part")
+  use door_contact = part("contact.part")
+  use door_magnet = part("contact.part")
+  param open = 115 deg in 0..120 deg "Open the door"
+  frame door_hinge = place(origin: [-109 mm, -0.5 mm, 26 mm], z: [0, 0, 1], x: [cos(open), 0 - sin(open), 0])
+  joint door_on = fixed(door_hinge, door.hinge, same_way: true)
+  // The flap hangs behind the slot
+  frame flap_hinge = place(origin: [-103 mm, 4 mm, 283 mm], z: [0, 0, 1])
+  joint flap_on = fixed(flap_hinge, flap.hinge, same_way: true)
+  // On a side wall, with the cable holes down, low enough for the antenna cable to reach the pod
+  frame case_at = place(origin: [-128 mm, 66 mm, 125 mm], z: [1, 0, 0], x: [0, -1, 0])
+  joint case_on = fixed(case_at, case.home, same_way: true)
+  joint lid_on = fixed(case.home, lid.home, same_way: true)
+  joint pack_on = fixed(case.home, pack.home, same_way: true)
+  joint cover_on = fixed(case.home, cover.home, same_way: true)
+  frame pod_at = place(origin: [0, 65 mm, -0.1 mm], z: [0, 0, -1])
+  joint pod_on = fixed(pod_at, pod.seat, same_way: true)
+  frame flap_contact_at = place(origin: [60 mm, 1.6 mm, 268 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint flap_contact_on = fixed(flap_contact_at, flap_contact.foot, same_way: false)
+  frame flap_magnet_at = place(origin: [60 mm, 4.1 mm, 292 mm], z: [0, 1, 0], x: [1, 0, 0])
+  joint flap_magnet_on = fixed(flap_magnet_at, flap_magnet.foot)
+  frame door_contact_at = place(origin: [117 mm, 1.6 mm, 150 mm], z: [0, 1, 0], x: [0, 0, 1])
+  joint door_contact_on = fixed(door_contact_at, door_contact.foot)
+  // On the inner face of the door, near its free edge
+  frame door_magnet_at = place(origin: [-109 mm + 190 mm * cos(open), -0.4 mm - 190 mm * sin(open), 150 mm], z: [sin(open), cos(open), 0], x: [0, 0, 1])
+  joint door_magnet_on = fixed(door_magnet_at, door_magnet.foot)
+}

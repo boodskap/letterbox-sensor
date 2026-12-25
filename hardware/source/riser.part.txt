@@ -1,0 +1,18 @@
+partdown 3
+part "Contact riser" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "ASA"
+
+  // Goes under a contact or its magnet, to bring the two level, or to keep both off a steel wall
+  param x = 32 mm in 20..40 mm "Length"
+  param y = 17 mm in 10..22 mm "Width"
+  param h = 5 mm in 2..30 mm "How far it lifts"
+  sketch plan on xy { outline = rect(x, y, corner: 2 mm) }
+  body = extrude(plan, h)
+  soft_rim = chamfer(edges(body.top, body.sides), 0.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, h], z: [0, 0, 1])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

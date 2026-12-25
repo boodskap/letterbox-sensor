@@ -1,0 +1,17 @@
+partdown 3
+part "Example letterbox" {
+  bought
+  designation "An example, for the picture only"
+  mass 2500 g
+  color "#b9433a"
+  // rough: a common sheet-metal letterbox, open in front so that the inside shows
+  param w = 260 mm in 180..400 mm "Width"
+  param d = 130 mm in 90..250 mm "Depth"
+  param h = 340 mm in 250..500 mm "Height"
+  sketch plan on xy { outline = rect(w, d, center: [0, d / 2]) }
+  body = extrude(plan, h)
+  hollow = shell(open: body.front, wall: 1.5 mm)
+  sketch frame_plan on xz(-1.5 mm) { front = rect(w, h, center: [0, h / 2]) - rect(210 mm, 220 mm, center: [0, 140 mm]) - rect(200 mm, 36 mm, center: [0, 304 mm]) }
+  front = extrude(frame_plan, 1.5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

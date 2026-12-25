@@ -1,0 +1,13 @@
+partdown 3
+part "Example door or flap" {
+  bought
+  designation "An example, for the picture only"
+  mass 400 g
+  color "#cf5a4e"
+  // rough: a plain sheet, hung from its edge at x = 0
+  param w = 218 mm in 20..400 mm "Width"
+  param h = 228 mm in 20..400 mm "Height"
+  sketch plan on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
+  sheet = extrude(plan, 1.5 mm)
+  frame hinge = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
