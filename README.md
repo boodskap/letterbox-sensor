@@ -8,6 +8,10 @@ A battery sensor for a letterbox that you can print and build yourself. It tells
 
 The case is 83 × 75 × 24 mm, plus 1.4 mm at the battery latch, and stays inside the letterbox.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -110,9 +114,7 @@ For a box with one lid, leave the DOOR contact out and D6 free. The sensor finds
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#letterbox-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. It also adds protection against a battery plugged in the wrong way round, and two capacitors at the radio's supply.
 
