@@ -121,6 +121,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/letterbox_sensor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Order it** with [`letterbox_sensor_gerbers.zip`](hardware/pcb/fabrication/letterbox_sensor_gerbers.zip): 2 layers, 1.6 mm thick, lead-free finish, 64 × 28.5 mm. The [parts list](hardware/pcb/fabrication/letterbox_sensor_parts_list.csv) and the [placement file](hardware/pcb/fabrication/letterbox_sensor_placement.csv) are for a maker who also fits the small parts. Fill in the shop's part numbers yourself, because we have not checked any. The [schematic](hardware/pcb/fabrication/letterbox_sensor_schematic.pdf) shows the circuit, and the folder [`hardware/pcb`](hardware/pcb) opens in KiCad 9.
 
 | Plug on the board | For |
